@@ -4,7 +4,7 @@
 
 [![Release](https://img.shields.io/github/v/release/PraxiGEN/custom-stack-cards)](https://github.com/PraxiGEN/custom-stack-cards/releases)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/PraxiGEN/custom-stack-cards/blob/main/LICENSE)
-[![HACS](https://img.shields.io/badge/HACS-Default-blue.svg)](https://hacs.xyz/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Available-blue.svg)](https://www.hacs.xyz/docs/marketplace/)
 
 **Custom Stack Cards** 是 Home Assistant 的自定义卡片库，提供**垂直**、**水平**、**网格**三种堆叠卡片。它把多张卡片合并进同一张 `<ha-card>`，自动去除子卡的边框与阴影，支持自定义样式并保留原生 UI 编辑器，让仪表盘更简洁。
 
@@ -133,7 +133,12 @@ cards:
 
 ## 🔗 更多
 
-- **仓库地址：** [PraxiGEN/custom-stack-cards](https://github.com/PraxiGEN/custom-stack-cards)
+
 - **原始项目：** [ofekashery/vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card)，感谢原作者 [ofekasher](https://github.com/ofekasher) 的开源贡献。
 - **贡献：** 欢迎提交 Issues 或 Pull Requests，参与前请阅读 [CONTRIBUTING.md](https://github.com/PraxiGEN/.github/blob/main/CONTRIBUTING.md)。
+- **AI 协作：** 在 AI 编码助手协助下完成开发。
 - **许可：** [MIT](LICENSE)
+
+## ⭐ 支持
+
+如果它帮到了您，欢迎点个 Star，也欢迎分享给需要的朋友。
