@@ -3,107 +3,81 @@
 # Custom Stack Cards
 
 [![Release](https://img.shields.io/github/v/release/PraxiGEN/custom-stack-cards)](https://github.com/PraxiGEN/custom-stack-cards/releases)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/custom-stack-cards/blob/main/LICENSE)
-[![HACS](https://img.shields.io/badge/HACS-Default-blue.svg)](https://github.com/hacs/plugin)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/PraxiGEN/custom-stack-cards/blob/main/LICENSE)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Available-blue.svg)](https://www.hacs.xyz/docs/marketplace/)
 
-**Custom Stack Cards** 是 Home Assistant 的自定义卡片库，提供 **Vertical**  **Horizontal** **Grid** 三种卡片类型。它允许在单个 `<ha-card>` 内堆叠多个卡片，支持自定义样式，并保留原生 UI 编辑器功能。相比官方堆叠卡片，它去掉了多余的边框与阴影，让界面更简洁。
+**Custom Stack Cards** 是 Home Assistant 的自定义卡片库，提供**垂直**、**水平**、**网格**三种堆叠卡片。它把多张卡片合并进同一张 `<ha-card>`，自动去除子卡的边框与阴影，支持自定义样式并保留原生 UI 编辑器，让仪表盘更简洁。
 
----
+## 🖼️ 效果预览
 
-![AdGuardHome](img/AdGuardHome.jpeg)
-![Portainer](img/Portainer.jpeg)
+<a href="img/AdGuardHome.jpeg"><img src="img/AdGuardHome.jpeg" alt="AdGuardHome 预设示例" width="420"></a> <a href="img/Portainer.jpeg"><img src="img/Portainer.jpeg" alt="Portainer 预设示例" width="420"></a>
 
-## 特性
+## ✨ 核心特性
 
-- 垂直堆叠：`custom:vertical-stack-in-card`  
-- 水平堆叠：`custom:horizontal-stack-in-card`
-- 网格堆叠：`custom:grid-stack-in-card`
-- 支持 `styles: ` 自定义样式, 支持CSS属性  
-- 保留原生 UI 编辑器兼容性  
-- 去除默认边框和阴影
-- 默认支持 `Sections` 视图 
+- **三种堆叠模式**：垂直 `custom:vertical-stack-in-card`、水平 `custom:horizontal-stack-in-card`、网格 `custom:grid-stack-in-card`
+- **子卡尺寸控制**：子卡通过 `grid_options` 控制宽 / 高占比或跨轨（自 `v1.1.x` 起）
+- **自定义样式**：`styles.card` 支持任意 CSS 属性（仅 YAML，见注意事项）
+- **原生编辑器兼容**：保留卡片的可视化编辑器，可直接在 UI 中添加与配置子卡
+- **简洁外观**：去除子卡默认的边框、阴影与背景
+- **Sections 视图支持**：内置 `getGridOptions`，默认适配 Sections 视图
+- **双语界面**：卡片选择器名称与空状态提示随 Home Assistant 语言显示中文 / 英文
 
----
+## 📦 安装
 
-## 安装
+### 通过 HACS 安装（推荐）
 
-### 使用 [HACS](https://hacs.xyz/) (推荐)
-
- One-click installation from HACS: 
+卡片已在 HACS 默认市场中；点击下方按钮一键打开，或手动搜索安装：
 
 [![在 Home Assistant 社区商店中打开 Custom Stack Cards。](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PraxiGEN&repository=custom-stack-cards&category=plugin)
 
-**或者手动操作：**
-
-1. 打开 Home Assistant
-2. 前往 **HACS**
-3. 在搜索框中输入 **"Custom Stack Cards"**
-4. 点击 **“下载 (Download)”**
+手动操作：打开 Home Assistant → **HACS** → 搜索 **Custom Stack Cards** → 点击**下载**。
 
 ### 手动安装
 
-1. 下载 `custom-stack-cards.js` 文件。
-2. 复制到 Home Assistant：
+1. 从 [Release](https://github.com/PraxiGEN/custom-stack-cards/releases) 下载 `custom-stack-cards.js`，或使用最新构建产物。
+2. 将文件复制到 Home Assistant 配置目录（`<config>`）下的 `www/` 文件夹；若不存在请先创建。
+3. [添加资源引用](https://my.home-assistant.io/redirect/lovelace_resources/)：进入 **设置 → 仪表盘 → ⋮ → 资源**，点击 **+ 添加资源**，URL 填 `/local/custom-stack-cards.js?v=1.1.4`，资源类型选 **JavaScript Module**。
+4. 刷新浏览器缓存；若仍未生效，重启 Home Assistant。
 
-  - 将下载的文件移动到 Home Assistant 的配置目录（`<config>`）下的 `www` 文件夹中：
-  ```yaml
-  <config>/www/
-  ```
-  - 如果该文件夹不存在，请先手动创建 www 文件夹。
+### 添加卡片
 
-3. 添加资源引用：
+在 Lovelace 仪表盘添加卡片，选择**垂直堆叠卡片** / **水平堆叠卡片** / **网格堆叠卡片**（`custom:vertical-stack-in-card`、`custom:horizontal-stack-in-card`、`custom:grid-stack-in-card`），然后通过编辑器添加子卡。
 
-[![打开你的 Home Assistant 实例并查看你的仪表板资源。](https://my.home-assistant.io/badges/lovelace_resources.svg)](https://my.home-assistant.io/redirect/lovelace_resources/)
+## ⚙️ 配置
 
-  - 进入 设置 → 仪表盘
-  - 点击右上角的 ⋮（三个点菜单），然后选择 资源。
-  - 点击右下角的 + 添加资源 按钮。
-  - 在弹窗中输入以下内容：
-    - URL: /local/custom-stack-cards.js?v=1.1.3
-    - Resource type: JavaScript Module
-  - 点击 创建。
-
-4. 重启 Home Assistant 前端：
-  - 刷新浏览器缓存
-  - 如果问题仍然存在，请尝试重启 Home Assistant 实例。
-
----
-
-## 配置参数
-
-| 参数            | 类型     | 默认值 | 说明                                                                  |
-| ------------- | ------ | --- | ------------------------------------------------------------------- |
-| type          | string | —   | `custom:vertical-stack-in-card` 或 `custom:horizontal-stack-in-card` |
-| title         | string | —   | 卡片标题                                                                |
-| cards         | array  | —   | 要堆叠的卡片数组                                                            |
-| grid\_options | object | —   | 布局选项，支持 columns 和 rows                                             |
-| styles        | object | —   | 自定义样式（⚠️ 仅 YAML 配置，不支持可视化编辑器）                             |
-
----
-
-## 使用示例
-
-### Stack
 ```yaml
-type: custom:vertical-stack-in-card  # 或 custom:horizontal-stack-in-card / custom:grid-stack-in-card
-title: My Stack
+type: custom:vertical-stack-in-card
+title: 客厅
 cards:
   - type: sensor
-    entity: sensor.time
+    entity: sensor.temperature
   - type: sensor
-    entity: sensor.date
+    entity: sensor.humidity
 ```
 
----
+| 配置项 | 类型 | 适用 | 说明 |
+| --- | --- | --- | --- |
+| `type` | string | 全部 | `custom:vertical-stack-in-card`、`custom:horizontal-stack-in-card` 或 `custom:grid-stack-in-card` |
+| `title` | string | 全部 | 卡片标题（可选） |
+| `cards` | array | 全部 | 子卡列表（必填） |
+| `columns` | number | 仅网格 | 网格轨道数，默认 `1`；子卡跨轨数不超过该值 |
+| `square` | boolean | 仅网格 | 行高相等（`grid-auto-rows: 1fr`） |
+| `grid_options` | object | 全部 | 父卡自身的网格尺寸声明，支持 `rows`（如 `rows: 4`） |
+| `styles` | object | 全部 | 自定义样式，仅 `styles.card` 生效；键名下划线转连字符；仅 YAML 配置 |
 
-## 子卡尺寸控制
+## 📐 子卡尺寸控制
 
-> 自 `v1.1.x` 起支持。灵感来自 [`nested-lovelace-card`](https://github.com/Liquidmasl/nested-lovelace-card#child-card-sizing-with-grid_options)。
+> 自 `v1.1.x` 起支持，灵感来自 [`nested-lovelace-card`](https://github.com/Liquidmasl/nested-lovelace-card#child-card-sizing-with-grid_options)。
 
-通过在**子卡自己的 config** 里写 `grid_options`，可以控制该子卡在父卡内占的**宽/高比例**（写在子卡上，不是写在父堆叠卡上）。字段命名对齐 HA sections 视图的 `grid_options`，但语义是**相对权重**，并非 12 列制。
+在**子卡自己的配置**里写 `grid_options`，可控制该子卡在父卡内占用的宽度、高度或跨轨数。字段名对齐 HA Sections 视图的 `grid_options`，但 `columns` / `rows` 的含义随堆叠模式不同：
 
-> **重要提示（相对权重，非 12 列制）**：这里的 `columns` / `rows` 是**比例权重**，不是 HA sections 视图的「12 列制」绝对列数。  
-> 例如 `columns: 3` + `columns: 1` 表示 **3:1 比例**（子卡分别占 75% / 25% 宽），而不是「占 3 列 + 1 列」。想凑 1/4 + 3/4，写成 `columns: 1` + `columns: 3` 即可。单独一张子卡无论 `columns` 写几，都会占满整张外卡宽度（flex-basis: 0 + 独自 grow）。
+| 模式 | 子卡 `grid_options` | 效果 |
+| --- | --- | --- |
+| 垂直 | `rows` | 最小高度为 `rows` 行（行高 `--row-height` 默认 56 px，行距 `--row-gap` 默认 8 px）；未设置按内容高度 |
+| 水平 | `columns` | 取 1–12，占 12 份宽度中的对应份数（已扣除列间距）；未设置时与其他未设置子卡均分 |
+| 网格 | `columns` / `rows` | 跨轨数（`grid-column: span N` / `grid-row: span N`），默认 `1`；`columns` 不超过父卡 `columns` 轨道数 |
+
+> 垂直模式下，子卡 `rows` 只设定最小高度、不会按比例拉伸；父卡默认按所有子卡 `rows` 之和给出最小高度，也可在**父卡**写 `grid_options.rows` 固定整张卡片的高度。
 
 ### 垂直堆叠 — `rows`
 
@@ -113,14 +87,12 @@ cards:
   - type: entities
     entities: [...]
     grid_options:
-      rows: 2        # 纵向：占两倍高度（按比例分配剩余高度）
+      rows: 2        # 最少占两行高度
   - type: gauge
     entity: sensor.temperature
     grid_options:
       rows: 1
 ```
-
-> 纵向 `rows` 的比例效果仅在**父卡被分配固定高度**时（sections 视图拖高行数、或 `styles.card.height` 写死）才显现；masonry / panel 等自适应高度场景下退化为内容高度。
 
 ### 水平堆叠 — `columns`
 
@@ -128,39 +100,45 @@ cards:
 type: custom:horizontal-stack-in-card
 cards:
   - type: weather-forecast
+    entity: weather.home
     grid_options:
-      columns: 3     # 横向：占 3 份宽（columns 为相对 flex 权重，缺省 1）
+      columns: 8     # 占 12 份宽中的 8 份（2/3）
   - type: custom:mini-graph-card
-    # 无 columns → 占 1 份宽（与上面 3:1）
+    # 未设置 columns → 与其余未设置子卡均分剩余宽度
 ```
 
-### 网格堆叠 — `columns` / `rows`（span 跨轨）
+### 网格堆叠 — `columns` / `rows`
 
 ```yaml
 type: custom:grid-stack-in-card
-columns: 12          # 网格轨道数（缺省 1）
+columns: 12          # 网格轨道数（默认 1）
+square: true         # 可选：行高相等
 cards:
   - type: entities
+    entities: [...]
     grid_options:
-      columns: 6     # 横跨 6 条轨道（= 半宽）；rows 同理控制跨行数
+      columns: 6     # 横跨 6 条轨道（半宽）
   - type: gauge
+    entity: sensor.temperature
     grid_options:
       columns: 6
 ```
 
-#### 各模式映射
+## ⚠️ 注意事项
 
-| 模式 | 子卡 `grid_options` | 效果 |
-| --- | --- | --- |
-| vertical | `rows` | 有 `rows` 的子卡按比例共享剩余高度；无则按内容高 |
-| horizontal | `columns` | 作为相对 flex 权重控制宽度（缺省 1 = 等宽） |
-| grid | `columns` / `rows` | 作为 `grid-column` / `grid-row` 的 span 值（缺省 1；`columns` 取卡片自身 `columns` 为轨道数上限） |
+- `styles` 仅作用于根卡片，且只读取 `styles.card`；子卡片样式请使用 `card_mod` / `uix`。
+- `styles` 仅支持 YAML 配置，可视化编辑器中不保留。
+- 网格模式下子卡 `grid_options.columns` 超过父卡 `columns` 时会按轨道数截断。
+- 容器内尚无子卡时会显示双语空状态提示；添加子卡后自动消失。
 
----
+## 🔗 更多
 
-## 注意事项
-`styles: `只支持根卡片，子卡片请使用`uix / card_mod`。
 
-## 链接
-- 仓库地址：[PraxiGEN/custom-stack-cards](https://github.com/PraxiGEN/custom-stack-cards)
-- 原始项目：[ofekashery/vertical-stack-in-card ](https://github.com/ofekashery/vertical-stack-in-card) —— 感谢原作者 [ofekasher](https://github.com/ofekasher) 的开源贡献
+- **原始项目：** [ofekashery/vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card)，感谢原作者 [ofekasher](https://github.com/ofekasher) 的开源贡献。
+- **贡献：** 欢迎提交 Issues 或 Pull Requests，参与前请阅读 [CONTRIBUTING.md](https://github.com/PraxiGEN/.github/blob/main/CONTRIBUTING.md)。
+- **AI 协作：** 在 AI 编码助手协助下完成开发。
+- **许可：** [MIT](LICENSE)
+
+## ⭐ 支持
+
+如果它帮到了您，欢迎点个 Star，也欢迎分享给需要的朋友。
