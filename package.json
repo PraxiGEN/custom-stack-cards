@@ -1,15 +1,14 @@
 {
   "name": "custom-stack-cards",
-  "version": "1.1.4-lit",
+  "version": "1.1.4",
   "type": "module",
   "main": "custom-stack-cards.js",
   "module": "custom-stack-cards.js",
   "scripts": {
-    "build": "vite build"
+    "build": "node build.mjs"
   },
   "devDependencies": {
-    "lit": "^3.3.1",
-    "vite": "^8.0.0",
-    "terser": "^5.44.0"
+    "esbuild": "^0.28.2",
+    "lit": "^3.3.1"
   }
 }
