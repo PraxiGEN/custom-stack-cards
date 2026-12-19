@@ -133,7 +133,11 @@ cards:
 
 ## 🔗 More
 
-- **Repository:** [PraxiGEN/custom-stack-cards](https://github.com/PraxiGEN/custom-stack-cards)
 - **Original project:** [ofekashery/vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card) — thanks to the original author [ofekasher](https://github.com/ofekasher) for the open-source contribution.
 - **Contributing:** Issues and Pull Requests are welcome. Please read [CONTRIBUTING.md](https://github.com/PraxiGEN/.github/blob/main/CONTRIBUTING.md) before contributing.
-- **License:** [MIT](LICENSE)
+- **AI Assistance:** Developed with the help of AI coding agents.
+- **License:** [MIT](LICENSE).
+
+## ⭐ Support
+
+If it helps you, a Star is welcome — and so is sharing it with someone who needs it.
